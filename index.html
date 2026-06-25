@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Moyenne Calculatrice</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 550px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #222;
+    }
+
+    .matiere {
+      margin-bottom: 10px;
+      display: flex;
+      gap: 5px;
+    }
+
+    input {
+      width: 33%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin: 10px 5px 0 0;
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      background: #333;
+      color: white;
+    }
+
+    button:hover {
+      background: #555;
+    }
+
+    #resultat {
+      font-size: 22px;
+      font-weight: bold;
+      text-align: center;
+      margin-top: 20px;
+      color: #222;
+    }
+
+    .signature {
+      font-size: 11px;
+      text-align: center;
+      color: #777;
+      margin-top: 25px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Moyenne Calculatrice</h1>
+
+    <div id="matieres">
+      <div class="matiere">
+        <input type="text" placeholder="Matière">
+        <input type="number" placeholder="Note">
+        <input type="number" placeholder="Coefficient">
+      </div>
+    </div>
+
+    <button onclick="ajouterMatiere()">Ajouter une matière</button>
+    <button onclick="calculerMoyenne()">Calculer la moyenne</button>
+
+    <div id="resultat"></div>
+
+    <p class="signature">Made by Karl.F.ABJ</p>
+  </div>
+
+  <script>
+    function ajouterMatiere() {
+      const matieresDiv = document.getElementById("matieres");
+
+      const nouvelleMatiere = document.createElement("div");
+      nouvelleMatiere.className = "matiere";
+
+      nouvelleMatiere.innerHTML = `
+        <input type="text" placeholder="Matière">
+        <input type="number" placeholder="Note">
+        <input type="number" placeholder="Coefficient">
+      `;
+
+      matieresDiv.appendChild(nouvelleMatiere);
+    }
+
+    function calculerMoyenne() {
+      const matieres = document.querySelectorAll(".matiere");
+
+      let totalNotes = 0;
+      let totalCoefficients = 0;
+
+      matieres.forEach(matiere => {
+        const champs = matiere.querySelectorAll("input");
+
+        const note = parseFloat(champs[1].value);
+        const coefficient = parseFloat(champs[2].value);
+
+        if (!isNaN(note) && !isNaN(coefficient)) {
+          totalNotes += note * coefficient;
+          totalCoefficients += coefficient;
+        }
+      });
+
+      if (totalCoefficients === 0) {
+        document.getElementById("resultat").innerText = "Veuillez entrer les notes et les coefficients.";
+      } else {
+        const moyenne = totalNotes / totalCoefficients;
+        document.getElementById("resultat").innerText = "Votre moyenne est : " + moyenne.toFixed(2);
+      }
+    }
+  </script>
+
+</body>
+</html>
